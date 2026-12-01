@@ -1,0 +1,53 @@
+﻿@model MiniCommerceApp.Models.PaymentViewModel
+
+@{
+    ViewData["Title"] = "Payment";
+}
+
+<div style="max-width: 600px; margin: 40px auto; padding: 30px; background: white; border-radius: 15px; box-shadow: 0 8px 20px rgba(0,0,0,0.1);">
+
+    <h2 style="text-align:center; margin-bottom: 30px;">Payment Details</h2>
+
+    <form asp-action="Payment" method="post">
+
+        <div class="form-group" style="margin-bottom: 20px;">
+            <label asp-for="Name"></label>
+            <input asp-for="Name" class="form-control" required />
+            <span asp-validation-for="Name" class="text-danger"></span>
+        </div>
+
+        <div class="form-group" style="margin-bottom: 20px;">
+            <label asp-for="Address"></label>
+            <textarea asp-for="Address" class="form-control" rows="3" required></textarea>
+            <span asp-validation-for="Address" class="text-danger"></span>
+        </div>
+
+        <div class="form-group" style="margin-bottom: 20px;">
+            <label asp-for="Phone"></label>
+            <input asp-for="Phone" class="form-control" required pattern="^\+?[0-9\s\-]{7,15}$" placeholder="+1234567890" />
+            <span asp-validation-for="Phone" class="text-danger"></span>
+        </div>
+
+        <div class="form-group" style="margin-bottom: 30px;">
+            <label asp-for="Country"></label>
+            <select asp-for="Country" class="form-control" required>
+                <option value="">Select a country</option>
+                <option>Bahrain</option>
+                <option>Saudi Arabia</option>
+                <option>United Arab Emirates</option>
+                <option>Kuwait</option>
+                <option>Qatar</option>
+                <option>Oman</option>
+                <option>Other</option>
+            </select>
+            <span asp-validation-for="Country" class="text-danger"></span>
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width: 100%; padding: 12px; font-size: 18px;">Submit Payment</button>
+
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
